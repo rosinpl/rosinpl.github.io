@@ -541,40 +541,57 @@ My Erdős number is 3 through: me &rarr; Žunić &rarr; Ivić &rarr; Erdős
 Some of my other research related activities over the years are shown below.
 </P>
 
-
 <style>
 /* CSS for box grid layout stuff */
 
 /* Cross-dissolve support for activity grid icons (simultaneous fade) */
-#activitiesContainer .icon .icon-swap {
+#activitiesContainer .icon .icon-swap,
+#activitiesContainer .detail .ph-swap {
   position: relative;
+  display: block;
+  flex: none;
+}
+#activitiesContainer .icon .icon-swap {
   width: 88px;
   height: 88px;
   margin-bottom: 10px;
 }
-#activitiesContainer .icon .icon-swap img {
+#activitiesContainer .detail .ph-swap {
+  width: 110px;
+  height: 110px;
+}
+#activitiesContainer .icon .icon-swap img,
+#activitiesContainer .detail .ph-swap img {
   position: absolute;
   inset: 0;
-  width: 88px;
-  height: 88px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   margin-bottom: 0;
   transition: opacity 0.35s ease;
 }
-#activitiesContainer .icon .icon-swap img.hover-img {
+#activitiesContainer .icon .icon-swap img.hover-img,
+#activitiesContainer .detail .ph-swap img.hover-img {
   opacity: 0;
   pointer-events: none;
 }
+#activitiesContainer .icon-swap.swap-alt img:not(.hover-img),
+#activitiesContainer .ph-swap.swap-alt img:not(.hover-img),
 #activitiesContainer .icon:hover .icon-swap img:not(.hover-img),
-#activitiesContainer .icon:focus-visible .icon-swap img:not(.hover-img) {
+#activitiesContainer .icon:focus-visible .icon-swap img:not(.hover-img),
+#activitiesContainer .detail .ph-swap:hover img:not(.hover-img) {
   opacity: 0;
 }
+#activitiesContainer .icon-swap.swap-alt img.hover-img,
+#activitiesContainer .ph-swap.swap-alt img.hover-img,
 #activitiesContainer .icon:hover .icon-swap img.hover-img,
-#activitiesContainer .icon:focus-visible .icon-swap img.hover-img {
+#activitiesContainer .icon:focus-visible .icon-swap img.hover-img,
+#activitiesContainer .detail .ph-swap:hover img.hover-img {
   opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  #activitiesContainer .icon .icon-swap img {
+  #activitiesContainer .icon .icon-swap img,
+  #activitiesContainer .detail .ph-swap img {
     transition: none;
   }
 }
@@ -620,6 +637,7 @@ Some of my other research related activities over the years are shown below.
 #activitiesContainer .detail .x { background: none; border: none; color: #555; font-size: 1.3rem; cursor: pointer; align-self: flex-start; }
 #activitiesContainer .detail .x:hover { color: #000; }
 @media (max-width: 640px) {
+  #activitiesContainer .detail .ph-swap,
   #activitiesContainer .detail img.ph { display: none; }
   #activitiesContainer .layout { grid-template-columns: 1fr; }
   #activitiesContainer .rail { display: none; }
@@ -641,10 +659,24 @@ Some of my other research related activities over the years are shown below.
   const rail = document.getElementById('rail');
   const roll = document.getElementById('roll');
   const ICON_W = 128, GAP = 14;
+  const CYCLE_PERIOD_MS = 60000;
   let cur = null, panel = null, active = 'All';
-const cats = ['All', ...new Set(ACTIVITIES.map(a => a.cat))];
+  const cats = ['All', ...new Set(ACTIVITIES.map(a => a.cat))];
   const byYear = [...ACTIVITIES].sort((a,b) => b.key - a.key);
-function cols() { return Math.max(1, Math.floor((roll.clientWidth + GAP) / (ICON_W + GAP))); }
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  let cycleTimer = null;
+  function cols() { return Math.max(1, Math.floor((roll.clientWidth + GAP) / (ICON_W + GAP))); }
+  function stepCycle() {
+    if (reducedMotion && reducedMotion.matches) return;
+    roll.querySelectorAll('.icon-swap').forEach(el => el.classList.toggle('swap-alt'));
+    if (panel) {
+      panel.querySelectorAll('.ph-swap').forEach(el => el.classList.toggle('swap-alt'));
+    }
+  }
+  function startCycle() {
+    if (cycleTimer !== null) return;
+    cycleTimer = window.setInterval(stepCycle, CYCLE_PERIOD_MS);
+  }
   function close_() {
     cur = null;
     if (panel) { panel.remove(); panel = null; }
@@ -655,7 +687,7 @@ function cols() { return Math.max(1, Math.floor((roll.clientWidth + GAP) / (ICON
     if (panel) panel.remove();
     panel = document.createElement('div');
     panel.className = 'detail';
-	// colours for popup boxes based on mean icon colour with fixed intensity
+    // colours for popup boxes based on mean icon colour with fixed intensity
     const MEANS = {
 "icons/3DORlogo.png": [255, 114, 134],
 "icons/3Dcover.gif": [106, 167, 201],
@@ -693,10 +725,16 @@ function cols() { return Math.max(1, Math.floor((roll.clientWidth + GAP) / (ICON
 "icons/shrec20PBDa.png": [159, 159, 163],
 "icons/vg15.jpg": [133, 163, 194],
 "icons/vg17.jpg": [150, 167, 99]
-};
+    };
     const mc = MEANS[a.img];
     if (mc) panel.style.background = 'rgb(' + mc.map(function (v) { return Math.round(v * 0.45 + 255 * 0.55); }).join(',') + ')';
-    panel.innerHTML = '<img class="ph" src="' + a.img + '" alt="">' +
+    const hasPair = Boolean(a.img2 && a.img2 !== a.img);
+    const btnSwap = btn && btn.querySelector('.icon-swap');
+    const altClass = (btnSwap && btnSwap.classList.contains('swap-alt')) ? ' swap-alt' : '';
+    const detailMediaHtml = hasPair
+      ? '<span class="ph-swap' + altClass + '"><img class="ph" src="' + a.img + '" alt=""><img class="ph hover-img" src="' + a.img2 + '" alt="" aria-hidden="true"></span>'
+      : '<img class="ph" src="' + a.img + '" alt="">';
+    panel.innerHTML = detailMediaHtml +
       '<div class="bd">' +
       '<div class="y">' + a.year + ' · ' + a.cat + '</div>' +
       '<h2>' + a.title + '</h2>' +
@@ -773,8 +811,9 @@ function cols() { return Math.max(1, Math.floor((roll.clientWidth + GAP) / (ICON
       const b = document.createElement('button');
       b.className = 'icon';
       b.dataset.year = a.year;
-      const mediaHtml = a.hoverImg
-        ? '<span class="icon-swap"><img src="' + a.img + '" alt=""><img class="hover-img" src="' + a.hoverImg + '" alt="" aria-hidden="true"></span>'
+      const hasPair = Boolean(a.img2 && a.img2 !== a.img);
+      const mediaHtml = hasPair
+        ? '<span class="icon-swap"><img src="' + a.img + '" alt=""><img class="hover-img" src="' + a.img2 + '" alt="" aria-hidden="true"></span>'
         : '<img src="' + a.img + '" alt="">';
       b.innerHTML = mediaHtml + '<span class="t">' + a.title + '</span>';
       b.addEventListener('click', () => {
@@ -789,6 +828,7 @@ function cols() { return Math.max(1, Math.floor((roll.clientWidth + GAP) / (ICON
     layoutRail();
   }
   build();
+  startCycle();
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close_(); });
   window.addEventListener('scroll', markNow, { passive: true });
   window.addEventListener('resize', () => {
@@ -797,8 +837,6 @@ function cols() { return Math.max(1, Math.floor((roll.clientWidth + GAP) / (ICON
   });
 })();
 </script>
-
-
 
 <HR>
 
