@@ -125,29 +125,43 @@ showImage();
 </script>
 
 <style>
-.imageBox {
+.hover-swap {
   position: relative;
-  float: left;
+  display: inline-block;
+  width: 100px;
+  vertical-align: middle;
+  line-height: 0;
 }
-
-.imageBox .imageHover {
-  position: absolute;
-  left: 0;
-  top: 0;
-  opacity: 0;
-  transition: opacity 0.5s ease;
+.hover-swap img {
   display: block;
+  width: 100px;
+  height: auto;
+  border: 0;
 }
-
-.imageBox:hover .imageHover {
-   opacity: 1;
+.hover-swap img.base-img {
+  opacity: 1;
+  transition: opacity 0.5s ease;
 }
-
-.imageBox img {
-	width: 100px;
-	<!--
-	height: 100px;
-	-->
+.hover-swap img.hover-img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.hover-swap:hover img.base-img,
+.hover-swap:focus-visible img.base-img {
+  opacity: 0;
+}
+.hover-swap:hover img.hover-img,
+.hover-swap:focus-visible img.hover-img {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hover-swap img.base-img,
+  .hover-swap img.hover-img {
+    transition: none;
+  }
 }
 </style>
 
@@ -198,7 +212,7 @@ details here.</A>
 <TABLE cellspacing="10">
 
 <TR> <TD align="left">
-	<img src="icons/logo.svg" alt="CU logo" height="100"></A>
+	<img src="icons/logo.svg" alt="CU logo" height="100">
 	</TD>
      <TD>
 	 <p style="font-size:140%;margin-bottom:0.5em">EPSRC DLA funded PhD Studentship</P>
@@ -226,12 +240,10 @@ details here.</A>
 </TR>
 
 <TR> <TD align="left">
-	<A HREF="http://complexity.robertodyke.com/shrec"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/SHREC26a.png" alt=""> </div>
-      <div class="imageHover"> <img src="icons/SHREC26b.png" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="http://complexity.robertodyke.com/shrec"><img class="base-img"
+	src="icons/SHREC26a.png" width="100" alt=""><img class="hover-img"
+	src="icons/SHREC26b.png" width="100" alt="" aria-hidden="true"></a>
     </TD>
 	 <TD> 
 	 <p style="font-size:140%;margin-bottom:0.5em">Shape Complexity</P>
@@ -246,12 +258,10 @@ details here.</A>
 </TR>
 
 <TR> <TD align="left">
-	<A HREF="https://huggingface.co/datasets/CardiffVisualComputing/CCDb"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/BackchannelImage2.gif" alt=""> </div>
-      <div class="imageHover"> <img src="icons/BackchannelImage1.gif" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="https://huggingface.co/datasets/CardiffVisualComputing/CCDb"><img class="base-img"
+	src="icons/BackchannelImage2.gif" width="100" alt=""><img class="hover-img"
+	src="icons/BackchannelImage1.gif" width="100" alt="" aria-hidden="true"></a>
 	</TD> 
      <TD> 
 		<font size="+2">T</font>he CCDb dataset of two way conversations has been extended
@@ -324,7 +334,7 @@ Some of its members are:
 <A HREF="https://ralph.cs.cf.ac.uk"><img src="thumbnailsFaces/ralph-thumb.gif" alt=""></A>
 -->
 <A HREF="https://rosinpl.github.io/"><img src="thumbnailsFaces/paul-thumb.gif" alt=""></A> 
-<A HREF="https://profiles.cardiff.ac.uk/staff/sunx2"><img src="thumbnailsFaces/xianfang-thumb.gif" alt="">
+<A HREF="https://profiles.cardiff.ac.uk/staff/sunx2"><img src="thumbnailsFaces/xianfang-thumb.gif" alt=""></A>
 <A HREF="https://profiles.cardiff.ac.uk/staff/liuh35"><img src="thumbnailsFaces/hantao-thumb.gif" alt="">
 <A HREF="https://users.cs.cf.ac.uk/CorcoranP/"><img src="thumbnailsFaces/padraig-thumb.gif" alt=""></A>
 <A HREF="https://profiles.cardiff.ac.uk/staff/wuj11"><img src="thumbnailsFaces/jing-thumb.gif" alt=""></A>
@@ -349,164 +359,156 @@ My past and present research includes:
 <BR>
 
 	<!--
-	<A HREF="https://rosinpl.github.io/natural.html"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="thumbnails/natural1-new.gif" alt=""> </div>
-      <div class="imageHover"> <img src="thumbnails/natural2-new.gif" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/natural.html"><img class="base-img"
+	src="thumbnails/natural1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/natural2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/corner.html"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="thumbnails/corner1-new.gif" alt=""> </div>
-      <div class="imageHover"> <img src="thumbnails/corner2-new.gif" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/corner.html"><img class="base-img"
+	src="thumbnails/corner1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/corner2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/sdt.html"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="thumbnails/sdt1-new.gif" alt=""> </div>
-      <div class="imageHover"> <img src="thumbnails/sdt2-new.gif" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/sdt.html"><img class="base-img"
+	src="thumbnails/sdt1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/sdt2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/performance.html"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="thumbnails/perform1-new.gif" alt=""> </div>
-      <div class="imageHover"> <img src="thumbnails/perform2-new.gif" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/performance.html"><img class="base-img"
+	src="thumbnails/perform1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/perform2-new.gif" width="100" alt="" aria-hidden="true"></a>
 	-->
 
-	<A HREF="https://rosinpl.github.io/natural.html"
-	onmouseover="document.images['i1'].src='thumbnails/natural2-new.gif';"
-	onmouseout="document.images['i1'].src='thumbnails/natural1-new.gif';"
-	><img src="thumbnails/natural1-new.gif" name="i1" width="100" border="0" alt=""></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/natural.html"><img class="base-img"
+	src="thumbnails/natural1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/natural2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/corner.html"
-	onmouseover="document.images['i2'].src='thumbnails/corner2-new.gif';"
-	onmouseout="document.images['i2'].src='thumbnails/corner1-new.gif';"
-	><img src="thumbnails/corner1-new.gif" name="i2" width="100" alt="" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/corner.html"><img class="base-img"
+	src="thumbnails/corner1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/corner2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/sdt.html"
-	onmouseover="document.images['i3'].src='thumbnails/sdt2-new.gif';"
-	onmouseout="document.images['i3'].src='thumbnails/sdt1-new.gif';"
-	><img src="thumbnails/sdt1-new.gif" name="i3" width="100" alt="" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/sdt.html"><img class="base-img"
+	src="thumbnails/sdt1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/sdt2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/performance.html"
-	onmouseover="document.images['i4'].src='thumbnails/perform2-new.gif';"
-	onmouseout="document.images['i4'].src='thumbnails/perform1-new.gif';"
-	><img src="thumbnails/perform1-new.gif" name="i4" width="100" alt="" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/performance.html"><img class="base-img"
+	src="thumbnails/perform1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/perform2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/thresh.html"
-	onmouseover="document.images['i5'].src='thumbnails/thresh2-new.gif';"
-	onmouseout="document.images['i5'].src='thumbnails/thresh1-new.gif';"
-	><img src="thumbnails/thresh1-new.gif" name="i5" width="100" alt="" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/thresh.html"><img class="base-img"
+	src="thumbnails/thresh1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/thresh2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/fitting.html"
-	onmouseover="document.images['i6'].src='thumbnails/super2-new.gif';"
-	onmouseout="document.images['i6'].src='thumbnails/super1-new.gif';"
-	><img src="thumbnails/super1-new.gif" name="i6" width="100" alt="" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/fitting.html"><img class="base-img"
+	src="thumbnails/super1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/super2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/shape.html"
-	onmouseover="document.images['i7'].src='thumbnails/shape2-new.gif';"
-	onmouseout="document.images['i7'].src='thumbnails/shape1-new.gif';"
-	><img src="thumbnails/shape1-new.gif" name="i7" width="100" alt="" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/shape.html"><img class="base-img"
+	src="thumbnails/shape1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/shape2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/convexity.html"
-	onmouseover="document.images['i8'].src='thumbnails/convexity2-new.gif';"
-	onmouseout="document.images['i8'].src='thumbnails/convexity1-new.gif';"
-	><img src="thumbnails/convexity1-new.gif" name="i8" width="100" alt="" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/convexity.html"><img class="base-img"
+	src="thumbnails/convexity1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/convexity2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/ca.html"
-	onmouseover="document.images['i9'].src='thumbnails/ca2-new.gif';"
-	onmouseout="document.images['i9'].src='thumbnails/ca1-new.gif';"
-	><img src="thumbnails/ca1-new.gif" name="i9" width="100" alt="cellular automata" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/ca.html"><img class="base-img"
+	src="thumbnails/ca1-new.gif" width="100" alt="cellular automata"><img class="hover-img"
+	src="thumbnails/ca2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF=" https://websites.rbge.org.uk/DIADIST/"
-	onmouseover="document.images['i11'].src='thumbnails/diatom2-new.gif';"
-	onmouseout="document.images['i11'].src='thumbnails/diatom1-new.gif';"
-	><img src="thumbnails/diatom1-new.gif" name="i11" width="100" alt="diatoms" border="0"></A>
+	<a class="hover-swap"
+	href=" https://websites.rbge.org.uk/DIADIST/"><img class="base-img"
+	src="thumbnails/diatom1-new.gif" width="100" alt="diatoms"><img class="hover-img"
+	src="thumbnails/diatom2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/serlio.html"
-	onmouseover="document.images['i10'].src='thumbnails/serlio2-new.gif';"
-	onmouseout="document.images['i10'].src='thumbnails/serlio1-new.gif';"
-	><img src="thumbnails/serlio1-new.gif" name="i10" width="100" alt="art and architecture" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/serlio.html"><img class="base-img"
+	src="thumbnails/serlio1-new.gif" width="100" alt="art and architecture"><img class="hover-img"
+	src="thumbnails/serlio2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/cbir.html"
-	onmouseover="document.images['i12'].src='thumbnails/cbr2-new.gif';"
-	onmouseout="document.images['i12'].src='thumbnails/cbr1-new.gif';"
-	><img src="thumbnails/cbr1-new.gif" name="i12" width="100" alt="CBIR" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/cbir.html"><img class="base-img"
+	src="thumbnails/cbr1-new.gif" width="100" alt="CBIR"><img class="hover-img"
+	src="thumbnails/cbr2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="http://www.cs.cf.ac.uk/meshfiltering/index.htm"
-	onmouseover="document.images['i13'].src='thumbnails/mesh2-new.gif';"
-	onmouseout="document.images['i13'].src='thumbnails/mesh1-new.gif';"
-	><img src="thumbnails/mesh1-new.gif" name="i13" width="100" alt="mesh filtering" border="0"></A>
+	<a class="hover-swap"
+	href="http://www.cs.cf.ac.uk/meshfiltering/index.htm"><img class="base-img"
+	src="thumbnails/mesh1-new.gif" width="100" alt="mesh filtering"><img class="hover-img"
+	src="thumbnails/mesh2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/relief.html"
-	onmouseover="document.images['i14'].src='thumbnails/relief2-new.gif';"
-	onmouseout="document.images['i14'].src='thumbnails/relief1-new.gif';"
-	><img src="thumbnails/relief1-new.gif" name="i14" width="100" alt="reliefs" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/relief.html"><img class="base-img"
+	src="thumbnails/relief1-new.gif" width="100" alt="reliefs"><img class="hover-img"
+	src="thumbnails/relief2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/landslide.html"
-	onmouseover="document.images['i15'].src='thumbnails/landslide2-new.gif';"
-	onmouseout="document.images['i15'].src='thumbnails/landslide1-new.gif';"
-	><img src="thumbnails/landslide1-new.gif" name="i15" width="100" alt="remote sensing" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/landslide.html"><img class="base-img"
+	src="thumbnails/landslide1-new.gif" width="100" alt="remote sensing"><img class="hover-img"
+	src="thumbnails/landslide2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/npr.html"
-	onmouseover="document.images['i16'].src='thumbnails/head2-new.gif';"
-	onmouseout="document.images['i16'].src='thumbnails/head1-new.gif';"
-	><img src="thumbnails/head1-new.gif" name="i16" width="100" alt="NPR" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/npr.html"><img class="base-img"
+	src="thumbnails/head1-new.gif" width="100" alt="NPR"><img class="hover-img"
+	src="thumbnails/head2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/scrolls.html"
-	onmouseover="document.images['i17'].src='thumbnails/scroll2-new.gif';"
-	onmouseout="document.images['i17'].src='thumbnails/scroll1-new.gif';"
-	><img src="thumbnails/scroll1-new.gif" name="i17" width="100" alt="scrolls" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/scrolls.html"><img class="base-img"
+	src="thumbnails/scroll1-new.gif" width="100" alt="scrolls"><img class="hover-img"
+	src="thumbnails/scroll2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/basrelief.html"
-	onmouseover="document.images['i18'].src='thumbnails/basrelief2-new.gif';"
-	onmouseout="document.images['i18'].src='thumbnails/basrelief1-new.gif';"
-	><img src="thumbnails/basrelief1-new.gif" name="i18" width="100" alt="bas relief" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/basrelief.html"><img class="base-img"
+	src="thumbnails/basrelief1-new.gif" width="100" alt="bas relief"><img class="hover-img"
+	src="thumbnails/basrelief2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/face.html"
-	onmouseover="document.images['i19'].src='thumbnails/face2-new.gif';"
-	onmouseout="document.images['i19'].src='thumbnails/face1-new.gif';"
-	><img src="thumbnails/face1-new.gif" name="i19" width="100" alt="" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/face.html"><img class="base-img"
+	src="thumbnails/face1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/face2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/visions.html"
-	onmouseover="document.images['i20'].src='thumbnails/visions2-new.gif';"
-	onmouseout="document.images['i20'].src='thumbnails/visions1-new.gif';"
-	><img src="thumbnails/visions1-new.gif" name="i20" width="100" alt="" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/visions.html"><img class="base-img"
+	src="thumbnails/visions1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/visions2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/salience.html"
-	onmouseover="document.images['i21'].src='thumbnails/salience2-new.gif';"
-	onmouseout="document.images['i21'].src='thumbnails/salience1-new.gif';"
-	><img src="thumbnails/salience1-new.gif" name="i21" width="100" alt="" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/salience.html"><img class="base-img"
+	src="thumbnails/salience1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/salience2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="http://www.cs.cf.ac.uk/shaperetrieval/"
-	onmouseover="document.images['i22'].src='thumbnails/3Dretrieval2-new.gif';"
-	onmouseout="document.images['i22'].src='thumbnails/3Dretrieval1-new.gif';"
-	><img src="thumbnails/3Dretrieval1-new.gif" name="i22" width="100" alt="" border="0"></A>
+	<a class="hover-swap"
+	href="http://www.cs.cf.ac.uk/shaperetrieval/"><img class="base-img"
+	src="thumbnails/3Dretrieval1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/3Dretrieval2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/colourisation.html"
-	onmouseover="document.images['i23'].src='thumbnails/colourTRANS2-new.gif';"
-	onmouseout="document.images['i23'].src='thumbnails/colourTRANS1-new.gif';"
-	><img src="thumbnails/colourTRANS1-new.gif" name="i23" width="100" alt="" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/colourisation.html"><img class="base-img"
+	src="thumbnails/colourTRANS1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/colourTRANS2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://icedig.eu"
-	onmouseover="document.images['i24'].src='thumbnails/icedig2-new.gif';"
-	onmouseout="document.images['i24'].src='thumbnails/icedig1-new.gif';"
-	><img src="thumbnails/icedig1-new.gif" name="i24" width="100" alt="" border="0"></A>
+	<a class="hover-swap"
+	href="https://icedig.eu"><img class="base-img"
+	src="thumbnails/icedig1-new.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/icedig2-new.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://rosinpl.github.io/editing.html"
-	onmouseover="document.images['i25'].src='thumbnails/editing-a.gif';"
-	onmouseout="document.images['i25'].src='thumbnails/editing-b.gif';"
-	><img src="thumbnails/editing-a.gif" name="i25" width="100" alt="" border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/editing.html"><img class="base-img"
+	src="thumbnails/editing-a.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/editing-a.gif" width="100" alt="" aria-hidden="true"></a>
 
-	<A HREF="https://findingaplace.org.uk"
-	onmouseover="document.images['i26'].src='thumbnails/cowboy.gif';"
-	onmouseout="document.images['i26'].src='thumbnails/nativeAmericans.gif';"
-	><img src="thumbnails/cowboy.gif" name="i26" width="100" alt="" border="0"></A>
+	<a class="hover-swap"
+	href="https://findingaplace.org.uk"><img class="base-img"
+	src="thumbnails/cowboy.gif" width="100" alt=""><img class="hover-img"
+	src="thumbnails/cowboy.gif" width="100" alt="" aria-hidden="true"></a>
 
 <h2 id="activities">Research Activities</h2>
 
@@ -542,6 +544,40 @@ Some of my other research related activities over the years are shown below.
 
 <style>
 /* CSS for box grid layout stuff */
+
+/* Cross-dissolve support for activity grid icons (simultaneous fade) */
+#activitiesContainer .icon .icon-swap {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 10px;
+}
+#activitiesContainer .icon .icon-swap img {
+  position: absolute;
+  inset: 0;
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  margin-bottom: 0;
+  transition: opacity 0.35s ease;
+}
+#activitiesContainer .icon .icon-swap img.hover-img {
+  opacity: 0;
+  pointer-events: none;
+}
+#activitiesContainer .icon:hover .icon-swap img:not(.hover-img),
+#activitiesContainer .icon:focus-visible .icon-swap img:not(.hover-img) {
+  opacity: 0;
+}
+#activitiesContainer .icon:hover .icon-swap img.hover-img,
+#activitiesContainer .icon:focus-visible .icon-swap img.hover-img {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  #activitiesContainer .icon .icon-swap img {
+    transition: none;
+  }
+}
 #activitiesContainer { margin: 1em 0 2em; }
 #activitiesContainer .f { margin-bottom: .6em; }
 #activitiesContainer .f button { font: inherit; padding: .15em .8em; border: 1px solid #999; background: #eee; color: #000; cursor: pointer; margin-right: .35em; }
@@ -606,10 +642,9 @@ Some of my other research related activities over the years are shown below.
   const roll = document.getElementById('roll');
   const ICON_W = 128, GAP = 14;
   let cur = null, panel = null, active = 'All';
-  const cats = ['All', ...new Set(ACTIVITIES.map(a => a.cat))];
+const cats = ['All', ...new Set(ACTIVITIES.map(a => a.cat))];
   const byYear = [...ACTIVITIES].sort((a,b) => b.key - a.key);
-
-  function cols() { return Math.max(1, Math.floor((roll.clientWidth + GAP) / (ICON_W + GAP))); }
+function cols() { return Math.max(1, Math.floor((roll.clientWidth + GAP) / (ICON_W + GAP))); }
   function close_() {
     cur = null;
     if (panel) { panel.remove(); panel = null; }
@@ -738,7 +773,10 @@ Some of my other research related activities over the years are shown below.
       const b = document.createElement('button');
       b.className = 'icon';
       b.dataset.year = a.year;
-      b.innerHTML = '<img src="' + a.img + '" alt=""><span class="t">' + a.title + '</span>';
+      const mediaHtml = a.hoverImg
+        ? '<span class="icon-swap"><img src="' + a.img + '" alt=""><img class="hover-img" src="' + a.hoverImg + '" alt="" aria-hidden="true"></span>'
+        : '<img src="' + a.img + '" alt="">';
+      b.innerHTML = mediaHtml + '<span class="t">' + a.title + '</span>';
       b.addEventListener('click', () => {
         if (cur === a) { close_(); return; }
         cur = a;
@@ -1178,12 +1216,10 @@ shape complexity
 
 <TABLE cellspacing="10">
 <TR> <TD align="left">
-	<A HREF="http://www.cs.cf.ac.uk/npr/"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/jobs1.gif" alt=""> </div>
-      <div class="imageHover"> <img src="icons/jobs2.gif" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="http://www.cs.cf.ac.uk/npr/"><img class="base-img"
+	src="icons/jobs1.gif" width="100" alt=""><img class="hover-img"
+	src="icons/jobs2.gif" width="100" alt="" aria-hidden="true"></a>
 	</TD> 
      <TD> 
 		<font size="+2">Y</font>ou can
@@ -1195,12 +1231,10 @@ shape complexity
 </TD>
 
 <TR> <TD align="left">
-	<A HREF="http://www.cs.cf.ac.uk/npr/"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/APDrawingGAN1.jpg" alt=""> </div>
-      <div class="imageHover"> <img src="icons/APDrawingGAN2.jpg" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="http://www.cs.cf.ac.uk/npr/"><img class="base-img"
+	src="icons/APDrawingGAN1.jpg" width="100" alt=""><img class="hover-img"
+	src="icons/APDrawingGAN2.jpg" width="100" alt="" aria-hidden="true"></a>
 	</TD> 
      <TD> 
 		<font size="+2">Y</font>ou can
@@ -1218,12 +1252,10 @@ shape complexity
 <TABLE cellspacing="10">
 
 <TR> <TD align="left">
-	<A HREF="https://rosinpl.github.io/orientation/index.html"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/sunset.gif" alt=""> </div>
-      <div class="imageHover"> <img src="icons/sunset-blobs.gif" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/orientation/index.html"><img class="base-img"
+	src="icons/sunset.gif" width="100" alt=""><img class="hover-img"
+	src="icons/sunset-blobs.gif" width="100" alt="" aria-hidden="true"></a>
 	</TD> 
      <TD> 
 		<font size="+2">Y</font>ou can download the
@@ -1241,12 +1273,10 @@ shape complexity
 	<A HREF="http://www.cs.cf.ac.uk/CCDb/"
 	<A HREF="https://ccdb.cs.cf.ac.uk"
 	-->
-	<A HREF="https://huggingface.co/datasets/CardiffVisualComputing/CCDb"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/BackchannelImage2.gif" alt=""> </div>
-      <div class="imageHover"> <img src="icons/BackchannelImage1.gif" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="https://huggingface.co/datasets/CardiffVisualComputing/CCDb"><img class="base-img"
+	src="icons/BackchannelImage2.gif" width="100" alt=""><img class="hover-img"
+	src="icons/BackchannelImage1.gif" width="100" alt="" aria-hidden="true"></a>
 	</TD> 
      <TD> 
 		<font size="+2">T</font>he annotations and extracted audio-visual features from the sequences
@@ -1261,12 +1291,10 @@ shape complexity
 </TD>
 
 <TR> <TD align="left">
-	<A HREF="http://complexity.robertodyke.com/shrec"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/SHREC26a.png" alt=""> </div>
-      <div class="imageHover"> <img src="icons/SHREC26b.png" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="http://complexity.robertodyke.com/shrec"><img class="base-img"
+	src="icons/SHREC26a.png" width="100" alt=""><img class="hover-img"
+	src="icons/SHREC26b.png" width="100" alt="" aria-hidden="true"></a>
     </TD>
 	 <TD> 
 		<font size="+2">T</font>he data we provided for the SHREC'26 competition
@@ -1290,12 +1318,10 @@ shape complexity
 </TD>
 
 <TR> <TD align="left">
-	<A HREF="http://robertodyke.com/shrec2020/index.html"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/shrec20NIDa.png" alt=""> </div>
-      <div class="imageHover"> <img src="icons/shrec20NIDb.png" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="http://robertodyke.com/shrec2020/index.html"><img class="base-img"
+	src="icons/shrec20NIDa.png" width="100" alt=""><img class="hover-img"
+	src="icons/shrec20NIDb.png" width="100" alt="" aria-hidden="true"></a>
     </TD>
 	 <TD> 
 		<font size="+2">T</font>he data we provided for the SHREC'20 competition
@@ -1305,12 +1331,10 @@ shape complexity
 </TD>
 
 <TR> <TD align="left">
-	<A HREF="http://robertodyke.com/shrec2020/index.html"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/shrec20PBDa.png" alt=""> </div>
-      <div class="imageHover"> <img src="icons/shrec20PBDb.png" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="http://robertodyke.com/shrec2020/index.html"><img class="base-img"
+	src="icons/shrec20PBDa.png" width="100" alt=""><img class="hover-img"
+	src="icons/shrec20PBDb.png" width="100" alt="" aria-hidden="true"></a>
     </TD>
 	 <TD> 
 		<font size="+2">T</font>he data we provided for the SHREC'20 competition
@@ -1323,12 +1347,10 @@ shape complexity
 	<!--
 	<A HREF="http://shrec19.cs.cf.ac.uk"
 	-->
-	<A HREF="http://robertodyke.com/shrec2019/">
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/shrec19a.png" alt=""> </div>
-      <div class="imageHover"> <img src="icons/shrec19b.png" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="http://robertodyke.com/shrec2019/"><img class="base-img"
+	src="icons/shrec19a.png" width="100" alt=""><img class="hover-img"
+	src="icons/shrec19b.png" width="100" alt="" aria-hidden="true"></a>
     </TD>
 	 <TD> 
 		<font size="+2">T</font>he data we provided for the SHREC'19 competition
@@ -1341,12 +1363,10 @@ shape complexity
 </TD>
 
 <TR> <TD align="left">
-	<A HREF="http://www.cs.cf.ac.uk/shaperetrieval/shrec15/index.html"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/shrec15a.png" alt=""> </div>
-      <div class="imageHover"> <img src="icons/shrec15b.png" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="http://www.cs.cf.ac.uk/shaperetrieval/shrec15/index.html"><img class="base-img"
+	src="icons/shrec15a.png" width="100" alt=""><img class="hover-img"
+	src="icons/shrec15b.png" width="100" alt="" aria-hidden="true"></a>
     </TD>
 	 <TD> 
 		<font size="+2">T</font>he data we provided for the SHREC'15 competition
@@ -1366,12 +1386,10 @@ shape complexity
 </TD>
 
 <TR> <TD align="left">
-	<A HREF="NPRportraitV1/"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/NPRportraitV1-a.png" alt=""> </div>
-      <div class="imageHover"> <img src="icons/NPRportraitV1-b.png" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="NPRportraitV1/"><img class="base-img"
+	src="icons/NPRportraitV1-a.png" width="100" alt=""><img class="hover-img"
+	src="icons/NPRportraitV1-b.png" width="100" alt="" aria-hidden="true"></a>
     </TD>
 	 <TD> 
 		<font size="+2">T</font>he 60 images that make up the
@@ -1383,12 +1401,10 @@ shape complexity
 </TR>
 
 <TR> <TD align="left">
-	<A HREF="NPRportraitV01/"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/NPRportraitV01-a.png" alt=""> </div>
-      <div class="imageHover"> <img src="icons/NPRportraitV01-b.png" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="NPRportraitV01/"><img class="base-img"
+	src="icons/NPRportraitV01-a.png" width="100" alt=""><img class="hover-img"
+	src="icons/NPRportraitV01-b.png" width="100" alt="" aria-hidden="true"></a>
     </TD>
 	 <TD> 
 		<font size="+2">T</font>he 20 images that make up the
@@ -1403,12 +1419,10 @@ shape complexity
 </TR>
 
 <TR> <TD align="left">
-    <A HREF="https://github.com/yiranran/APDrawingGAN2/"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/APDrawingGAN1.jpg" alt=""> </div>
-      <div class="imageHover"> <img src="icons/APDrawingGAN2.jpg" alt=""> </div>
-    </div>
-	<border="0"></A>
+    <a class="hover-swap"
+    href="https://github.com/yiranran/APDrawingGAN2/"><img class="base-img"
+    src="icons/APDrawingGAN1.jpg" width="100" alt=""><img class="hover-img"
+    src="icons/APDrawingGAN2.jpg" width="100" alt="" aria-hidden="true"></a>
     </TD>
      <TD>
         <font size="+2">T</font>he artist line drawings and original images that provided training data for
@@ -1419,12 +1433,10 @@ shape complexity
 </TR>
 
 <TR> <TD align="left">
-	<A HREF="http://gigl.scs.carleton.ca/benchmark.html"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/NPRgeneral-a.png" alt=""> </div>
-      <div class="imageHover"> <img src="icons/NPRgeneral-b.png" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="http://gigl.scs.carleton.ca/benchmark.html"><img class="base-img"
+	src="icons/NPRgeneral-a.png" width="100" alt=""><img class="hover-img"
+	src="icons/NPRgeneral-b.png" width="100" alt="" aria-hidden="true"></a>
     </TD>
 	 <TD> 
 		<font size="+2">T</font>he 20 images that make up the
@@ -1454,12 +1466,10 @@ shape complexity
 </TR>
 
 <TR> <TD align="left">
-	<A HREF="https://rosinpl.github.io/FRITH/index.html"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/FRITHa.png" alt=""> </div>
-      <div class="imageHover"> <img src="icons/FRITHb.png" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="https://rosinpl.github.io/FRITH/index.html"><img class="base-img"
+	src="icons/FRITHa.png" width="100" alt=""><img class="hover-img"
+	src="icons/FRITHb.png" width="100" alt="" aria-hidden="true"></a>
     </TD>
 	 <TD> 
 		<font size="+2">T</font>he FRITH dataset of
@@ -1471,12 +1481,10 @@ shape complexity
 </TR>
 
 <TR> <TD align="left">
-	<A HREF="https://huggingface.co/datasets/CardiffVisualComputing/CSVTED"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/CSVTED1.png" alt=""> </div>
-      <div class="imageHover"> <img src="icons/CSVTED2.png" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="https://huggingface.co/datasets/CardiffVisualComputing/CSVTED"><img class="base-img"
+	src="icons/CSVTED1.png" width="100" alt=""><img class="hover-img"
+	src="icons/CSVTED2.png" width="100" alt="" aria-hidden="true"></a>
 	</TD> 
      <TD> 
 		<font size="+2">T</font>he three-level
@@ -1488,12 +1496,10 @@ shape complexity
 </TR>
 
 <TR> <TD align="left">
-	<A HREF="https://zenodo.org/records/4448186"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/ICEDIGa.png" alt=""> </div>
-      <div class="imageHover"> <img src="icons/ICEDIGb.png" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="https://zenodo.org/records/4448186"><img class="base-img"
+	src="icons/ICEDIGa.png" width="100" alt=""><img class="hover-img"
+	src="icons/ICEDIGb.png" width="100" alt="" aria-hidden="true"></a>
     </TD>
 	 <TD> 
 		<font size="+2">M</font>ulti-institution
@@ -1505,12 +1511,10 @@ shape complexity
 </TR>
 
 <TR> <TD align="left">
-	<A HREF="https://github.com/Dreemurr-T/BAID"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/BAIDa.png" alt=""> </div>
-      <div class="imageHover"> <img src="icons/BAIDb.png" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="https://github.com/Dreemurr-T/BAID"><img class="base-img"
+	src="icons/BAIDa.png" width="100" alt=""><img class="hover-img"
+	src="icons/BAIDb.png" width="100" alt="" aria-hidden="true"></a>
     </TD>
 	 <TD> 
 		<font size="+2">T</font>he artistic image aesthetics dataset
@@ -1522,12 +1526,10 @@ shape complexity
 </TR>
 
 <TR> <TD align="left">
-	<A HREF="https://github.com/vsislab/ShipStructure/"
-	<div class="imageBox">
-      <div class="imageInitial"> <img src="icons/ships-a.png" alt=""> </div>
-      <div class="imageHover"> <img src="icons/ships-b.png" alt=""> </div>
-    </div>
-	<border="0"></A>
+	<a class="hover-swap"
+	href="https://github.com/vsislab/ShipStructure/"><img class="base-img"
+	src="icons/ships-a.png" width="100" alt=""><img class="hover-img"
+	src="icons/ships-b.png" width="100" alt="" aria-hidden="true"></a>
     </TD>
 	 <TD> 
 		<font size="+2">T</font>he Ship Landmark Dataset
