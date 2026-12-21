@@ -1,4 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE html>
 <html><head>
 <title>Paul Rosin</title>
 <meta name="author" content="Paul Rosin">
@@ -94,12 +94,6 @@ theImages[61] = 'me/plr61.png'
 
 var j = 0
 var p = theImages.length;
-
-var preBuffer = new Array()
-for (i = 0; i < p; i++){
-   preBuffer[i] = new Image()
-   preBuffer[i].src = theImages[i]
-}
 
 var whichImage = Math.round(Math.random()*(p-1));
 function showImage(){
@@ -215,7 +209,7 @@ details here.</A>
 	<img src="icons/logo.svg" alt="CU logo" height="100">
 	</TD>
      <TD>
-	 <p style="font-size:140%;margin-bottom:0.5em">EPSRC DLA funded PhD Studentship</P>
+	 <P style="font-size:140%;margin-bottom:0.5em">EPSRC DLA funded PhD Studentship</P>
 		<font size="+2">A</font>n EPSRC DLA funded PhD Studentship  in Computer Science and Informatics on the topic
 		"What Makes Visual Experience Informative? From Developmental Vision to Data-Efficient AI and Back"
 		is available.  You can check out the
@@ -230,7 +224,7 @@ details here.</A>
 	<img src="icons/ACMMM.png" alt="MM logo" height="100"></A>
 	</TD>
      <TD>
-	 <p style="font-size:140%;margin-bottom:0.5em">Multimedia Computing for Health and Medicine</P>
+	 <P style="font-size:140%;margin-bottom:0.5em">Multimedia Computing for Health and Medicine</P>
 		<font size="+2">I</font> am co-organising the
 		<A HREF="https://weizhou-geek.github.io/workshop/MM2026.html">
 		3rd International Workshop on Multimedia Computing for Health and Medicine (MCHM)
@@ -246,7 +240,7 @@ details here.</A>
 	src="icons/SHREC26b.png" width="100" alt="" aria-hidden="true"></a>
     </TD>
 	 <TD> 
-	 <p style="font-size:140%;margin-bottom:0.5em">Shape Complexity</P>
+	 <P style="font-size:140%;margin-bottom:0.5em">Shape Complexity</P>
 		<font size="+2">I</font> co-organised the SHREC'26 competition on
         <A HREF="http://complexity.robertodyke.com/shrec">
 		Human Perceived Visual Complexity of 3D Shapes</A>
@@ -335,7 +329,7 @@ Some of its members are:
 -->
 <A HREF="https://rosinpl.github.io/"><img src="thumbnailsFaces/paul-thumb.gif" alt=""></A> 
 <A HREF="https://profiles.cardiff.ac.uk/staff/sunx2"><img src="thumbnailsFaces/xianfang-thumb.gif" alt=""></A>
-<A HREF="https://profiles.cardiff.ac.uk/staff/liuh35"><img src="thumbnailsFaces/hantao-thumb.gif" alt="">
+<A HREF="https://profiles.cardiff.ac.uk/staff/liuh35"><img src="thumbnailsFaces/hantao-thumb.gif" alt=""></A>
 <A HREF="https://users.cs.cf.ac.uk/CorcoranP/"><img src="thumbnailsFaces/padraig-thumb.gif" alt=""></A>
 <A HREF="https://profiles.cardiff.ac.uk/staff/wuj11"><img src="thumbnailsFaces/jing-thumb.gif" alt=""></A>
 <A HREF="https://profiles.cardiff.ac.uk/staff/dengb3"><img src="thumbnailsFaces/bailin-thumb.gif" alt=""></A>
@@ -346,7 +340,7 @@ As well as working with my Visual Computing group colleagues I have also collabo
 <A HREF="http://www.cs.bath.ac.uk/~dpc/"><img src="thumbnailsFaces/darren-thumb.gif" alt=""></A>
 <A HREF="http://www.cs.bath.ac.uk/~pmh/"><img src="thumbnailsFaces/peter-thumb.gif" alt=""></A>
 <A HREF="http://www.swansea.ac.uk/staff/science/computer-science/k.l.tam/"><img src="thumbnailsFaces/gary-thumb.gif" alt=""></A>
-<img src="thumbnailsFaces/richmond-thumb.gif" alt=""></A>.
+<img src="thumbnailsFaces/richmond-thumb.gif" alt="">.
 We have a weekly 
 <A HREF="https://www.cardiff.ac.uk/computer-science/events/visual-computing-research-seminars">
 "vlunch"</a> seminar series which I organised for more than 20 years.
@@ -653,13 +647,13 @@ Some of my other research related activities over the years are shown below.
     <div class="roll" id="roll"></div>
   </div>
 </div>
-<script src="data.js"></script>
+<script src="activities.js"></script>
 <script>
 (function () {
   const rail = document.getElementById('rail');
   const roll = document.getElementById('roll');
   const ICON_W = 128, GAP = 14;
-  const CYCLE_PERIOD_MS = 60000;
+  const CYCLE_PERIOD_MS = 600000;
   let cur = null, panel = null, active = 'All';
   const cats = ['All', ...new Set(ACTIVITIES.map(a => a.cat))];
   const byYear = [...ACTIVITIES].sort((a,b) => b.key - a.key);
@@ -688,44 +682,7 @@ Some of my other research related activities over the years are shown below.
     panel = document.createElement('div');
     panel.className = 'detail';
     // colours for popup boxes based on mean icon colour with fixed intensity
-    const MEANS = {
-"icons/3DORlogo.png": [255, 114, 134],
-"icons/3Dcover.gif": [106, 167, 201],
-"icons/ACMMM.gif": [133, 168, 141],
-"icons/CADgraphics.gif": [134, 164, 184],
-"icons/CAcover.gif": [255, 119, 80],
-"icons/ICVR.png": [153, 159, 186],
-"icons/IVF2019.jpg": [179, 157, 125],
-"icons/NPRcover_small.gif": [179, 158, 103],
-"icons/NPRgeneral-a.png": [191, 153, 117],
-"icons/NPRportraitV01-a.png": [177, 155, 152],
-"icons/NPRportraitV1-a.png": [184, 153, 143],
-"icons/PAESNPR13.jpg": [197, 150, 120],
-"icons/RGBD.jpg": [167, 157, 159],
-"icons/RGBDcover.jpg": [93, 165, 234],
-"icons/SHREC21.png": [149, 163, 154],
-"icons/VCIP.gif": [126, 160, 225],
-"icons/VisualComputingLogo.png": [162, 159, 157],
-"icons/accv.jpg": [169, 156, 167],
-"icons/bmvc2002.gif": [255, 114, 130],
-"icons/bmvc2019.gif": [255, 112, 151],
-"icons/cae14.jpg": [182, 152, 158],
-"icons/cae15.jpg": [164, 158, 165],
-"icons/cvm2002.gif": [158, 160, 160],
-"icons/dagstuhla.gif": [181, 159, 72],
-"icons/jint.gif": [145, 162, 175],
-"icons/nca.gif": [109, 164, 218],
-"icons/pr.gif": [252, 120, 98],
-"icons/remotesensing.png": [141, 167, 137],
-"icons/rgbd18.jpg": [170, 159, 130],
-"icons/scroll.jpg": [183, 154, 134],
-"icons/shrec15a.png": [165, 159, 149],
-"icons/shrec19a.png": [162, 159, 156],
-"icons/shrec20NIDa.png": [159, 159, 167],
-"icons/shrec20PBDa.png": [159, 159, 163],
-"icons/vg15.jpg": [133, 163, 194],
-"icons/vg17.jpg": [150, 167, 99]
-    };
+    const MEANS = window.ACTIVITY_MEANS || {};
     const mc = MEANS[a.img];
     if (mc) panel.style.background = 'rgb(' + mc.map(function (v) { return Math.round(v * 0.45 + 255 * 0.55); }).join(',') + ')';
     const hasPair = Boolean(a.img2 && a.img2 !== a.img);
@@ -1489,7 +1446,7 @@ shape complexity
 </TR>
 
 <TR> <TD align="left">
-    <A HREF="https://huihuangzhao.github.io"><img src="icons/solder.jpg" alt="solder" height="100"></A> </TD>
+    <A HREF="https://huihuangzhao.github.io"><img src="icons/solder.jpg" alt="solder" height="100"></A>
     </TD>
      <TD>
         <font size="+2">T</font>he solder joint image dataset from our
@@ -1621,24 +1578,24 @@ and
 <h2>Contact Details</h2>
 
 <Dl>
-<dt><b>Address:</b></dt>
-<dd>Room 2.63</dd>
-<dd>School of Computational and Mathematical Sciences</dd>
-<dd>Cardiff University</dd>
-<dd>Abacws</dd>
-<dd>Senghennydd Road</dd>
-<dd>Cardiff</dd>
-<dd>CF24 4AG</dd>
-<dd>United Kingdom</dd>
-<dd>&nbsp;</dd>
-<dt><b>Telephone Number:</b></dt>
-<dd>+44 (0)29 2087 5585</dd>
-<dd>&nbsp;</dd>
-<dt><b>Fax Number:</b></dt>
-<dd>+44 (0)29 2087 4598</dd>
-<dd>&nbsp;</dd>
-<dt><b>Email:</b></dt>
-<dd><A HREF="mailto:rosinpl@cardiff.ac.uk">rosinpl@cardiff.ac.uk</A></dd>
+<DT><b>ADDress:</b></DT>
+<DD>Room 2.63</DD>
+<DD>School of Computational and Mathematical Sciences</DD>
+<DD>Cardiff University</DD>
+<DD>Abacws</DD>
+<DD>SenghennyDD Road</dd>
+<DD>Cardiff</DD>
+<DD>CF24 4AG</DD>
+<DD>United Kingdom</DD>
+<DD>&nbsp;</DD>
+<DT><B>Telephone Number:</B></DT>
+<DD>+44 (0)29 2087 5585</DD>
+<DD>&nbsp;</DD>
+<DT><B>Fax Number:</B></DT>
+<DD>+44 (0)29 2087 4598</DD>
+<DD>&nbsp;</DD>
+<DT><B>Email:</B></DT>
+<DD><A HREF="mailto:rosinpl@cardiff.ac.uk">rosinpl@cardiff.ac.uk</A></DD>
 </Dl>
 
 <HR>
