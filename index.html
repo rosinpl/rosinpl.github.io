@@ -541,6 +541,7 @@ Some of my other research related activities over the years are shown below.
 
 
 <style>
+/* CSS for box grid layout stuff */
 #activitiesContainer { margin: 1em 0 2em; }
 #activitiesContainer .f { margin-bottom: .6em; }
 #activitiesContainer .f button { font: inherit; padding: .15em .8em; border: 1px solid #999; background: #eee; color: #000; cursor: pointer; margin-right: .35em; }
@@ -619,7 +620,45 @@ Some of my other research related activities over the years are shown below.
     if (panel) panel.remove();
     panel = document.createElement('div');
     panel.className = 'detail';
-    const MEANS = {"icons/3DORlogo.png":[151,39,53],"icons/3Dcover.gif":[53,87,106],"icons/ACMMM.gif":[143,181,152],"icons/CADgraphics.gif":[180,219,245],"icons/CAcover.gif":[221,71,34],"icons/ICVR.png":[182,189,221],"icons/IVF2019.jpg":[118,103,81],"icons/NPRcover_small.gif":[218,192,126],"icons/NPRgeneral-a.png":[142,113,86],"icons/NPRportraitV01-a.png":[133,116,114],"icons/NPRportraitV1-a.png":[116,96,89],"icons/PAESNPR13.jpg":[119,89,70],"icons/RGBD.jpg":[116,109,110],"icons/RGBDcover.jpg":[29,58,86],"icons/SHREC21.png":[161,177,167],"icons/VCIP.gif":[55,72,104],"icons/VisualComputingLogo.gif":[184,181,179],"icons/accv.jpg":[135,124,133],"icons/bmvc2002.gif":[255,0,20],"icons/bmvc2019.gif":[220,65,102],"icons/cae14.jpg":[120,100,104],"icons/cae15.jpg":[164,158,165],"icons/cvm2002.gif":[206,209,209],"icons/dagstuhla.png":[211,186,85],"icons/jint.gif":[149,166,179],"icons/nca.gif":[108,163,216],"icons/pr.gif":[205,96,78],"icons/remotesensing.png":[80,132,71],"icons/rgbd18.jpg":[115,107,87],"icons/scroll.jpg":[124,104,90],"icons/shrec15a.jpg":[233,224,211],"icons/shrec19a.gif":[235,232,227],"icons/shrec20NIDa.gif":[203,203,213],"icons/shrec20PBDa.gif":[225,225,230],"icons/vg15.jpg":[115,141,168],"icons/vg17.jpg":[129,144,85]};
+	// colours for popup boxes based on mean icon colour with fixed intensity
+    const MEANS = {
+"icons/3DORlogo.png": [255, 114, 134],
+"icons/3Dcover.gif": [106, 167, 201],
+"icons/ACMMM.gif": [133, 168, 141],
+"icons/CADgraphics.gif": [134, 164, 184],
+"icons/CAcover.gif": [255, 119, 80],
+"icons/ICVR.png": [153, 159, 186],
+"icons/IVF2019.jpg": [179, 157, 125],
+"icons/NPRcover_small.gif": [179, 158, 103],
+"icons/NPRgeneral-a.png": [191, 153, 117],
+"icons/NPRportraitV01-a.png": [177, 155, 152],
+"icons/NPRportraitV1-a.png": [184, 153, 143],
+"icons/PAESNPR13.jpg": [197, 150, 120],
+"icons/RGBD.jpg": [167, 157, 159],
+"icons/RGBDcover.jpg": [93, 165, 234],
+"icons/SHREC21.png": [149, 163, 154],
+"icons/VCIP.gif": [126, 160, 225],
+"icons/VisualComputingLogo.gif": [162, 159, 157],
+"icons/accv.jpg": [169, 156, 167],
+"icons/bmvc2002.gif": [255, 114, 130],
+"icons/bmvc2019.gif": [255, 112, 151],
+"icons/cae14.jpg": [182, 152, 158],
+"icons/cae15.jpg": [164, 158, 165],
+"icons/cvm2002.gif": [158, 160, 160],
+"icons/dagstuhla.png": [181, 159, 72],
+"icons/jint.gif": [145, 162, 175],
+"icons/nca.gif": [109, 164, 218],
+"icons/pr.gif": [252, 120, 98],
+"icons/remotesensing.png": [141, 167, 137],
+"icons/rgbd18.jpg": [170, 159, 130],
+"icons/scroll.jpg": [183, 154, 134],
+"icons/shrec15a.jpg": [165, 159, 149],
+"icons/shrec19a.gif": [162, 159, 156],
+"icons/shrec20NIDa.gif": [159, 159, 167],
+"icons/shrec20PBDa.gif": [159, 159, 163],
+"icons/vg15.jpg": [133, 163, 194],
+"icons/vg17.jpg": [150, 167, 99]
+};
     const mc = MEANS[a.img];
     if (mc) panel.style.background = 'rgb(' + mc.map(function (v) { return Math.round(v * 0.45 + 255 * 0.55); }).join(',') + ')';
     panel.innerHTML = '<img class="ph" src="' + a.img + '" alt="">' +
