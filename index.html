@@ -313,20 +313,8 @@ Cardiff University.
 <A HREF="https://www.cardiff.ac.uk/computer-science/research/research-areas/visual-computing">
 Visual Computing</A> research group.
 Some of its members are:
-<!--
-<A HREF="https://www.cs.cf.ac.uk/contactsandpeople/staffpage.php?emailname=Yukun.Lai"><img src="thumbnailsFaces/yukun-thumb.gif" alt=""></A> 
-<A HREF="https://www.cs.cf.ac.uk/contactsandpeople/staffpage.php?emailname=F.C.Langbein"><img src="thumbnailsFaces/frank-thumb.gif" alt=""></A> 
-<A HREF="https://www.cs.cf.ac.uk/contactsandpeople/staffpage.php?emailname=Dave.Marshall"><img src="thumbnailsFaces/dave-thumb.gif" alt=""></A> 
-<A HREF="https://www.cs.cf.ac.uk/contactsandpeople/staffpage.php?emailname=Ralph.Martin"><img src="thumbnailsFaces/ralph-thumb.gif" alt=""></A>
-<A HREF="https://www.cs.cf.ac.uk/contactsandpeople/staffpage.php?emailname=Paul.Rosin"><img src="thumbnailsFaces/paul-thumb.gif" alt=""></A> 
-<A HREF="https://www.cs.cf.ac.uk/contactsandpeople/staffpage.php?emailname=Xianfang.Sun"><img src="thumbnailsFaces/xianfang-thumb.gif" alt=""></A>.
--->
 <A HREF="https://users.cs.cf.ac.uk/Yukun.Lai/"><img src="thumbnailsFaces/yukun-thumb.gif" alt=""></A> 
 <A HREF="https://langbein.org"><img src="thumbnailsFaces/frank-thumb.gif" alt=""></A> 
-<!--
-<A HREF="https://users.cs.cf.ac.uk/Dave.Marshall/"><img src="thumbnailsFaces/dave-thumb.gif" alt=""></A> 
-<A HREF="https://ralph.cs.cf.ac.uk"><img src="thumbnailsFaces/ralph-thumb.gif" alt=""></A>
--->
 <A HREF="https://rosinpl.github.io/"><img src="thumbnailsFaces/paul-thumb.gif" alt=""></A> 
 <A HREF="https://profiles.cardiff.ac.uk/staff/sunx2"><img src="thumbnailsFaces/xianfang-thumb.gif" alt=""></A>
 <A HREF="https://profiles.cardiff.ac.uk/staff/liuh35"><img src="thumbnailsFaces/hantao-thumb.gif" alt=""></A>
@@ -351,28 +339,6 @@ since 2003.
 <P>
 My past and present research includes:
 <BR>
-
-	<!--
-	<a class="hover-swap"
-	href="https://rosinpl.github.io/natural.html"><img class="base-img"
-	src="thumbnails/natural1-new.gif" width="100" alt=""><img class="hover-img"
-	src="thumbnails/natural2-new.gif" width="100" alt="" aria-hidden="true"></a>
-
-	<a class="hover-swap"
-	href="https://rosinpl.github.io/corner.html"><img class="base-img"
-	src="thumbnails/corner1-new.gif" width="100" alt=""><img class="hover-img"
-	src="thumbnails/corner2-new.gif" width="100" alt="" aria-hidden="true"></a>
-
-	<a class="hover-swap"
-	href="https://rosinpl.github.io/sdt.html"><img class="base-img"
-	src="thumbnails/sdt1-new.gif" width="100" alt=""><img class="hover-img"
-	src="thumbnails/sdt2-new.gif" width="100" alt="" aria-hidden="true"></a>
-
-	<a class="hover-swap"
-	href="https://rosinpl.github.io/performance.html"><img class="base-img"
-	src="thumbnails/perform1-new.gif" width="100" alt=""><img class="hover-img"
-	src="thumbnails/perform2-new.gif" width="100" alt="" aria-hidden="true"></a>
-	-->
 
 	<a class="hover-swap"
 	href="https://rosinpl.github.io/natural.html"><img class="base-img"
@@ -497,12 +463,12 @@ My past and present research includes:
 	<a class="hover-swap"
 	href="https://rosinpl.github.io/editing.html"><img class="base-img"
 	src="thumbnails/editing-a.gif" width="100" alt=""><img class="hover-img"
-	src="thumbnails/editing-a.gif" width="100" alt="" aria-hidden="true"></a>
+	src="thumbnails/editing-b.gif" width="100" alt="" aria-hidden="true"></a>
 
 	<a class="hover-swap"
 	href="https://findingaplace.org.uk"><img class="base-img"
 	src="thumbnails/cowboy.gif" width="100" alt=""><img class="hover-img"
-	src="thumbnails/cowboy.gif" width="100" alt="" aria-hidden="true"></a>
+	src="thumbnails/nativeAmericans.gif" width="100" alt="" aria-hidden="true"></a>
 
 <h2 id="activities">Research Activities</h2>
 
@@ -514,9 +480,6 @@ For a number of years I was newsletter editor and then secretary of the
 <P>
 I have organised some of the BMVA technical meetings.
 You can read the abstracts for
-<!--
-<A HREF="http://www.bmva.org/meetings.d/old/feature-meeting.html">
--->
 <A HREF="http://www.bmva.org/bmvc/1997/bmva/feature_.htm">
 Low Level Feature Extraction</A>,
 <A HREF="http://www.bmva.org/meetings.d/old/meeting-1998-01-21.html">
@@ -603,10 +566,18 @@ Some of my other research related activities over the years are shown below.
 #activitiesContainer .rail .dot.now::before { background: #d04a00; }
 #activitiesContainer .rail .dot.now span { color: #d04a00; }
 #activitiesContainer .roll { display: grid; grid-template-columns: repeat(auto-fill, 128px); gap: 14px; justify-content: start; align-content: start; }
-#activitiesContainer .icon { width: 128px; display: flex; flex-direction: column; align-items: center; padding: 14px 6px; border-radius: 4px; background: #f4f4f4; border: 1px solid #ccc; cursor: pointer; font: inherit; color: #000; }
-#activitiesContainer .icon:hover { border-color: #666; }
+#activitiesContainer .icon { width: 128px; display: flex; flex-direction: column; align-items: center; padding: 14px 6px; border-radius: 4px; background: #f4f4f4; border: 1px solid #ccc; cursor: pointer; font: inherit; color: #000; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+#activitiesContainer .icon:hover { border-color: #666; transform: translateY(-2px); box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+@media (prefers-reduced-motion: reduce) { #activitiesContainer .icon { transition: none; } }
 #activitiesContainer .icon.sel { border-color: #d04a00; box-shadow: 0 0 0 1px #d04a00; }
-#activitiesContainer .icon img { width: 88px; height: 88px; object-fit: contain; margin-bottom: 10px; }
+#activitiesContainer .icon img { width: 88px; height: 88px; object-fit: contain; margin-bottom: 10px; transition: transform .2s ease; }
+#activitiesContainer .icon .icon-swap { transition: transform .2s ease; }
+@media (prefers-reduced-motion: reduce) {
+  #activitiesContainer .icon img,
+  #activitiesContainer .icon .icon-swap { transition: none; }
+}
+#activitiesContainer .icon:hover img,
+#activitiesContainer .icon:hover .icon-swap { transform: scale(1.04); }
 #activitiesContainer .flip { width: 128px; height: 210px; perspective: 700px; }
 #activitiesContainer .flip .fi { position: relative; width: 100%; height: 100%; transition: transform .45s; transform-style: preserve-3d; cursor: pointer; }
 #activitiesContainer .flip.on .fi { transform: rotateY(180deg); }
@@ -659,6 +630,7 @@ Some of my other research related activities over the years are shown below.
   const byYear = [...ACTIVITIES].sort((a,b) => b.key - a.key);
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   let cycleTimer = null;
+  let scrollRaf = null;
   function cols() { return Math.max(1, Math.floor((roll.clientWidth + GAP) / (ICON_W + GAP))); }
   function stepCycle() {
     if (reducedMotion && reducedMotion.matches) return;
@@ -681,7 +653,6 @@ Some of my other research related activities over the years are shown below.
     if (panel) panel.remove();
     panel = document.createElement('div');
     panel.className = 'detail';
-    // colours for popup boxes based on mean icon colour with fixed intensity
     const MEANS = window.ACTIVITY_MEANS || {};
     const mc = MEANS[a.img];
     if (mc) panel.style.background = 'rgb(' + mc.map(function (v) { return Math.round(v * 0.45 + 255 * 0.55); }).join(',') + ')';
@@ -729,7 +700,6 @@ Some of my other research related activities over the years are shown below.
         lastTop = top;
       }
     }
-    // final dot for the oldest year, pinned to the bottom of the timeline
     const oldest = icons[icons.length - 1].dataset.year;
     if (/^\d{4}$/.test(oldest) && !rail.querySelector('.dot[data-year="' + oldest + '"]')) {
       const dot = document.createElement('div');
@@ -741,12 +711,20 @@ Some of my other research related activities over the years are shown below.
     }
     markNow();
   }
+  function scheduleMarkNow() {
+    if (scrollRaf !== null) return;
+    scrollRaf = requestAnimationFrame(() => {
+      scrollRaf = null;
+      markNow();
+    });
+  }
   function markNow() {
     const icons = [...roll.querySelectorAll('.icon')];
     const mid = window.scrollY + window.innerHeight / 3;
+    const rollTop = roll.getBoundingClientRect().top + window.scrollY;
     let year = icons.length ? icons[0].dataset.year : null;
     for (const b of icons) {
-      if (b.offsetTop + roll.getBoundingClientRect().top + window.scrollY <= mid) year = b.dataset.year;
+      if (b.offsetTop + rollTop <= mid) year = b.dataset.year;
       else break;
     }
     rail.querySelectorAll('.dot').forEach(d => d.classList.toggle('now', d.dataset.year === year));
@@ -787,7 +765,7 @@ Some of my other research related activities over the years are shown below.
   build();
   startCycle();
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close_(); });
-  window.addEventListener('scroll', markNow, { passive: true });
+  window.addEventListener('scroll', scheduleMarkNow, { passive: true });
   window.addEventListener('resize', () => {
     layoutRail();
     if (panel && cur) { const sel = roll.querySelector('.icon.sel'); if (sel) { panel.remove(); panel = null; open_(cur, sel); } }
@@ -803,405 +781,81 @@ Some of my other research related activities over the years are shown below.
 <font size="+2">S</font>ome software that I have developed
 (some of it in collaboration with colleagues) is available for:
 <UL>
-
-<LI>
-Curves
+<LI>Curves
 <UL>
-
-<LI>
-approximating curves by
-<A HREF="https://rosinpl.github.io/resources/curves.zip">
-lines and arcs
-</A>
+<LI>approximating curves by <A HREF="https://rosinpl.github.io/resources/curves.zip">lines and arcs</A></LI>
+<LI>multi-scale segmentation and matching of curves using <A HREF="https://rosinpl.github.io/resources/codons.zip">codons</A></LI>
+<LI>automatic <A HREF="https://rosinpl.github.io/resources/smoothing.zip">scale selection</A> for curve smoothing</LI>
+<LI>fitting <A HREF="https://rosinpl.github.io/resources/ellipse.zip">ellipses</A></LI>
+<LI>fitting <A HREF="https://rosinpl.github.io/resources/superellipses.zip">superellipses</A></LI>
+<LI>computing <A HREF="https://rosinpl.github.io/resources/shape.zip">convexity and rectilinearity</A> shape measures</LI>
+<LI>a <A HREF="https://rosinpl.github.io/resources/convexityPartial.zip">convexity measure</A> for partial boundaries (one or more open curves)</LI>
+<LI>a <A HREF="https://rosinpl.github.io/resources/convexity-robust.zip">"robust" convexity measure</A></LI>
+<LI>computing <A HREF="https://rosinpl.github.io/resources/linearity.zip">linearity</A> of curves</LI>
+</UL>
 </LI>
-
-<LI>
-multi-scale segmentation and matching of curves using
-<A HREF="https://rosinpl.github.io/resources/codons.zip">
-codons
-</A>
-</LI>
-
-<LI>
-automatic
-<A HREF="https://rosinpl.github.io/resources/smoothing.zip">
-scale selection
-</A>
-for curve smoothing
-</LI>
-
-<LI>
-fitting
-<A HREF="https://rosinpl.github.io/resources/ellipse.zip">
-ellipses
-</A>
-</LI>
-
-<LI>
-fitting
-<A HREF="https://rosinpl.github.io/resources/superellipses.zip">
-superellipses
-</A>
-</LI>
-
-<LI>
-computing 
-<A HREF="https://rosinpl.github.io/resources/shape.zip">
-convexity and rectilinearity
-</A>
-shape measures
-</LI>
-
-<LI>
-a
-<A HREF="https://rosinpl.github.io/resources/convexityPartial.zip">
-convexity measure
-</A>
-for partial boundaries (one or more open curves)
-</LI>
-
-<LI>
-a
-<A HREF="https://rosinpl.github.io/resources/convexity-robust.zip">
-"robust" convexity measure
-</A>
-</LI>
-
-<LI>
-computing 
-<A HREF="https://rosinpl.github.io/resources/linearity.zip">
-linearity
-</A>
-of curves
+<LI>Images
+<UL>
+<LI><A HREF="https://rosinpl.github.io/resources/threshold-edges.zip">automatic thresholding</A> of edges</LI>
+<LI><A HREF="https://rosinpl.github.io/resources/unimodal.zip">unimodal thresholding</A> for edge maps and many other types of image</LI>
+<LI><A HREF="https://rosinpl.github.io/resources/circular.zip">circular thresholding</A> (for circular quantities such as hue, orientation, etc.)</LI>
+<LI>thresholding for <A HREF="https://rosinpl.github.io/resources/change.zip">change detection (difference thresholding)</A></LI>
+<LI><A HREF="https://rosinpl.github.io/resources/sdt.zip">salience distance transform</A></LI>
+<LI><A HREF="https://rosinpl.github.io/resources/salience.zip">salient region detection</A></LI>
+<LI>computing <A HREF="https://rosinpl.github.io/resources/disconnectedness.zip">disconnectedness</A> of multiple component shapes</LI>
+</UL>
 </LI>
 </UL>
 
-<LI>
-Images
+<font size="+2">S</font>ee also software by colleagues for our joint work:
 <UL>
-<LI>
-<A HREF="https://rosinpl.github.io/resources/threshold-edges.zip">
-automatic thresholding
-</A>
-of edges
-</LI>
-
-<LI>
-<A HREF="https://rosinpl.github.io/resources/unimodal.zip">
-unimodal thresholding
-</A>
-for edge maps and many other types of image
-</LI>
-
-<LI>
-<A HREF="https://rosinpl.github.io/resources/circular.zip">
-circular thresholding
-</A>
-(for circular quantities such as hue, orientation, etc.)
-</LI>
-
-<LI>
-thresholding for
-<A HREF="https://rosinpl.github.io/resources/change.zip">
-change detection (difference thresholding)
-</A>
-</LI>
-
-<LI>
-<A HREF="https://rosinpl.github.io/resources/sdt.zip">
-salience distance transform
-</A>
-</LI>
-
-<LI>
-<A HREF="https://rosinpl.github.io/resources/salience.zip">
-salient region detection
-</A>
-</LI>
-
-<LI>
-computing
-<A HREF="https://rosinpl.github.io/resources/disconnectedness.zip">
-disconnectedness
-</A>
-of multiple component shapes
-</LI>
-</UL>
-
-</UL>
-
-<font size="+2">S</font>ee also software by colleagues for 
-our joint work:
+<LI>Images
 <UL>
-
-<LI>
-Images
-<UL>
-<LI>
-face geometry and appearance editing:
-<A HREF="https://github.com/IGLICT/DeepFaceEditing-Jittor">
-DeepFaceEditing
-</A>
-</LI>
-
-<LI>
-artistic line drawings of faces:
-<A HREF="https://github.com/yiranran/APDrawingGAN">
-APDrawingGAN
-</A>
-(original CVPR 2019 version)
-</LI>
-
-<LI>
-artistic line drawings of faces:
-<A HREF="https://github.com/yiranran/APDrawingGAN2">
-APDrawingGAN2
-</A>
-(improved PAMI 2020 version)
-</LI>
-
-<LI>
-artistic line drawings of faces:
-<A HREF="https://github.com/yiranran/Unpaired-Portrait-Drawing">
-unpaired training version
-</A>
-(original CVPR 2020 version)
-</LI>
-
-<LI>
-artistic line drawings of faces:
-<A HREF="https://github.com/yiranran/QMUPD">
-QMUPD
-</A>
-(improved PAMI 2022 version)
-</LI>
-
-<LI>
-<A HREF="https://github.com/xch-liu/structure-nst/">
-structure-preserving neural style transfer
-</A>
-</LI>
-
-<LI>
-superpixels:
-<A HREF="https://github.com/JXingZhao/FLIC/">
-FLIC
-</A>
-</LI>
-
-<LI>
-subspace clustering:
-<A HREF="https://github.com/JLiangNKU/autoSC">
-autoSC
-</A>
-</LI>
-
-<LI>
-subspace clustering:
-<A HREF="https://github.com/JLiangNKU/FGNSC">
-good neighbors
-</A>
-</LI>
-
-<LI>
-<A HREF="https://liangjie.xyz/project/IR/">
-dynamic match kernel
-</A>
-for image retrieval
-</LI>
-
-<LI>
-weakly supervised
-<A HREF="https://github.com/sherleens/WSCNet">
-sentiment analysis
-(WSCNet)
-</A>
-</LI>
-
-<LI>
-detection of
-<A HREF="https://github.com/sherleens/AR_discovery">
-affective regions
-</A>
-</LI>
-
-<LI>
-<A
-HREF="https://github.com/liruilong940607/Pose2Seg">
-segmentation
-</A>
-of people
-</LI>
-
-<LI>
-<A HREF="https://rosinpl.github.io/resources/resizing.zip">
-seam carving
-</A>
-(i.e. image resizing)
-</LI>
-
-<LI>
-single image super-resolution:
-<A HREF="https://github.com/Rainyfish/MS-RHDN">
-MS-RHDN
-</A>
-</LI>
-
-<LI>
-perceptual metric for facial sketches:
-<A HREF="https://github.com/DengPingFan/Scoot/">
-Scoot
-</A>
-</LI>
-
-<LI>
-binarized normed gradients for objectness estimation at 300fps:
-<A HREF="https://github.com/yun-liu/BING/">
-BING
-</A>
-</LI>
-
-<LI>
-virtual try-on of clothing:
-<A HREF="https://github.com/minar09/cp-vton-plus">
-CP-VTON+
-</A>
-</LI>
-
-<LI>
-multi-modal image fusion:
-<A HREF="https://github.com/oktaykarakus/ReSIF/tree/main/AMM-FuseNet">
-AMM-FuseNet
-</A>
-</LI>
-
-<LI>
-hair editing using text and images:
-<A HREF="https://github.com/Zlin0530/HairManip">
-HairManip
-</A>
-</LI>
-
-<LI>
-universal domain adaptation:
-<A HREF="https://github.com/YFWang1999/Inter-sample-affinity-UniDA">
-UniDA
-</A>
-</LI>
-
-<LI>
-synthesis of scalable vector graphics from images:
-<A HREF="https://github.com/sjtuplayer/SuperSVG">
-SuperSVG
-</A>
-</LI>
-
-<LI>
-assessment of image aesthetics:
-<A HREF="https://github.com/Dreemurr-T/BAID">
-BAID
-</A>
-</LI>
-
-<LI>
-scribble based image colourisation
-<A HREF="https://github.com/HONGJINLYUCS/LGA-Net-ICCV-2025">
-LGA-Net
-</A>
-</LI>
-
+<LI>face geometry and appearance editing: <A HREF="https://github.com/IGLICT/DeepFaceEditing-Jittor">DeepFaceEditing</A></LI>
+<LI>artistic line drawings of faces: <A HREF="https://github.com/yiranran/APDrawingGAN">APDrawingGAN</A> (original CVPR 2019 version)</LI>
+<LI>artistic line drawings of faces: <A HREF="https://github.com/yiranran/APDrawingGAN2">APDrawingGAN2</A> (improved PAMI 2020 version)</LI>
+<LI>artistic line drawings of faces: <A HREF="https://github.com/yiranran/Unpaired-Portrait-Drawing">unpaired training version</A> (original CVPR 2020 version)</LI>
+<LI>artistic line drawings of faces: <A HREF="https://github.com/yiranran/QMUPD">QMUPD</A> (improved PAMI 2022 version)</LI>
+<LI><A HREF="https://github.com/xch-liu/structure-nst/">structure-preserving neural style transfer</A></LI>
+<LI>superpixels: <A HREF="https://github.com/JXingZhao/FLIC/">FLIC</A></LI>
+<LI>subspace clustering: <A HREF="https://github.com/JLiangNKU/autoSC">autoSC</A></LI>
+<LI>subspace clustering: <A HREF="https://github.com/JLiangNKU/FGNSC">good neighbors</A></LI>
+<LI><A HREF="https://liangjie.xyz/project/IR/">dynamic match kernel</A> for image retrieval</LI>
+<LI>weakly supervised <A HREF="https://github.com/sherleens/WSCNet">sentiment analysis (WSCNet)</A></LI>
+<LI>detection of <A HREF="https://github.com/sherleens/AR_discovery">affective regions</A></LI>
+<LI><A HREF="https://github.com/liruilong940607/Pose2Seg">segmentation</A> of people</LI>
+<LI><A HREF="https://rosinpl.github.io/resources/resizing.zip">seam carving</A> (i.e. image resizing)</LI>
+<LI>single image super-resolution: <A HREF="https://github.com/Rainyfish/MS-RHDN">MS-RHDN</A></LI>
+<LI>perceptual metric for facial sketches: <A HREF="https://github.com/DengPingFan/Scoot/">Scoot</A></LI>
+<LI>binarized normed gradients for objectness estimation at 300fps: <A HREF="https://github.com/yun-liu/BING/">BING</A></LI>
+<LI>virtual try-on of clothing: <A HREF="https://github.com/minar09/cp-vton-plus">CP-VTON+</A></LI>
+<LI>multi-modal image fusion: <A HREF="https://github.com/oktaykarakus/ReSIF/tree/main/AMM-FuseNet">AMM-FuseNet</A></LI>
+<LI>hair editing using text and images: <A HREF="https://github.com/Zlin0530/HairManip">HairManip</A></LI>
+<LI>universal domain adaptation: <A HREF="https://github.com/YFWang1999/Inter-sample-affinity-UniDA">UniDA</A></LI>
+<LI>synthesis of scalable vector graphics from images: <A HREF="https://github.com/sjtuplayer/SuperSVG">SuperSVG</A></LI>
+<LI>assessment of image aesthetics: <A HREF="https://github.com/Dreemurr-T/BAID">BAID</A></LI>
+<LI>scribble based image colourisation: <A HREF="https://github.com/HONGJINLYUCS/LGA-Net-ICCV-2025">LGA-Net</A></LI>
 </UL>
-
-<LI>
-Video
+</LI>
+<LI>Video
 <UL>
-<LI>
-<A HREF="https://github.com/AnimatePortrait/AnimatePortrait">
-animating portrait line drawings
-</A>
-</LI>
-
+<LI><A HREF="https://github.com/AnimatePortrait/AnimatePortrait">animating portrait line drawings</A></LI>
 </UL>
-
-<LI>
-Meshes
+</LI>
+<LI>Meshes
 <UL>
-<LI>
-<A HREF="https://rosinpl.github.io/resources/meshFiltering/">
-mesh filtering
-</A>
-</LI>
-
-<LI>
-<A HREF="https://rosinpl.github.io/resources/meshsaliency.zip">
-saliency
-</A>
-of 3D meshes
-("Mesh Saliency via Spectral Processing", ACM TOG, 2014)
-</LI>
-
-<LI>
-<A
-HREF="https://github.com/rsong/CFSCNN">
-salience
-</A>
-of 3D meshes
-("Mesh Saliency via Weakly Supervised Classification-for-Saliency CNN", IEEE TVCG, 2021)
-</LI>
-
-<LI>
-<A HREF="https://github.com/rsong/MIMO-GAN">
-saliency
-</A>
-of 3D meshes
-("3D Visual Saliency: An Independent Perceptual Measure or A Derivative of 2D Image Saliency?", IEEE PAMI, 2023)
-</LI>
-
-<LI>
-<A
-HREF="https://github.com/rsong/Distinction-of-meshes-and-3d-scenes-using-mrf-cnn">
-distinction
-</A>
-of 3D meshes
-</LI>
-
-<LI>
-automatic unpaired
-<A HREF="https://github.com/gaolinorange/Ausdt_stamp">
-shape deformation transfer
-</A>
-<img src="replicated.png" height="30" style="vertical-align:middle;margin-top:-12px;margin-bottom:-12px" alt="replicated">
-</LI>
-
-<LI>
-<A HREF="https://github.com/robertod/coverage-measure">
-correspondence coverage measure
-</A>
-for 3D shape correspondence and registration methods
-<img src="replicated.png" height="30" style="vertical-align:middle;margin-top:-12px;margin-bottom:-12px" alt="replicated">
-</LI>
-
-<LI>
-<A HREF="https://github.com/davidpickup/skeleton-based-canonical-forms/">
-skeleton-based canonical forms for non-rigid 3D shape retrieval
-</A>
-</LI>
-
-<LI>
-<A HREF="https://github.com/YilingQiao/lapcluster">
-learning on 3D Meshes with Laplacian encoding and pooling (mesh segmentation and classification)
-</A>
-</LI>
-
-<LI>
-<A HREF="https://github.com/kaptres/qsc">
-shape complexity
-</A>
-<img src="replicated.png" height="30" style="vertical-align:middle;margin-top:-12px;margin-bottom:-12px" alt="replicated">
-</LI>
-
+<LI><A HREF="https://rosinpl.github.io/resources/meshFiltering/">mesh filtering</A></LI>
+<LI><A HREF="https://rosinpl.github.io/resources/meshsaliency.zip">saliency</A> of 3D meshes ("Mesh Saliency via Spectral Processing", ACM TOG, 2014)</LI>
+<LI><A HREF="https://github.com/rsong/CFSCNN">salience</A> of 3D meshes ("Mesh Saliency via Weakly Supervised Classification-for-Saliency CNN", IEEE TVCG, 2021)</LI>
+<LI><A HREF="https://github.com/rsong/MIMO-GAN">saliency</A> of 3D meshes ("3D Visual Saliency: An Independent Perceptual Measure or A Derivative of 2D Image Saliency?", IEEE PAMI, 2023)</LI>
+<LI><A HREF="https://github.com/rsong/Distinction-of-meshes-and-3d-scenes-using-mrf-cnn">distinction</A> of 3D meshes</LI>
+<LI>automatic unpaired <A HREF="https://github.com/gaolinorange/Ausdt_stamp">shape deformation transfer</A> <img src="replicated.png" height="30" style="vertical-align:middle;margin-top:-12px;margin-bottom:-12px" alt="replicated"></LI>
+<LI><A HREF="https://github.com/robertod/coverage-measure">correspondence coverage measure</A> for 3D shape correspondence and registration methods <img src="replicated.png" height="30" style="vertical-align:middle;margin-top:-12px;margin-bottom:-12px" alt="replicated"></LI>
+<LI><A HREF="https://github.com/davidpickup/skeleton-based-canonical-forms/">skeleton-based canonical forms for non-rigid 3D shape retrieval</A></LI>
+<LI><A HREF="https://github.com/YilingQiao/lapcluster">learning on 3D Meshes with Laplacian encoding and pooling (mesh segmentation and classification)</A></LI>
+<LI><A HREF="https://github.com/kaptres/qsc">shape complexity</A> <img src="replicated.png" height="30" style="vertical-align:middle;margin-top:-12px;margin-bottom:-12px" alt="replicated"></LI>
 </UL>
-
+</LI>
 </UL>
 
 <HR>
@@ -1264,10 +918,6 @@ shape complexity
 </TD>
 
 <TR> <TD align="left">
-	<!--
-	<A HREF="http://www.cs.cf.ac.uk/CCDb/"
-	<A HREF="https://ccdb.cs.cf.ac.uk"
-	-->
 	<a class="hover-swap"
 	href="https://huggingface.co/datasets/CardiffVisualComputing/CCDb"><img class="base-img"
 	src="icons/BackchannelImage2.gif" width="100" alt=""><img class="hover-img"
@@ -1276,10 +926,6 @@ shape complexity
      <TD> 
 		<font size="+2">T</font>he annotations and extracted audio-visual features from the sequences
 		of the two way conversations making up the
-		<!--
-		<A HREF="http://www.cs.cf.ac.uk/CCDb/">
-		<A HREF="https://ccdb.cs.cf.ac.uk">
-		-->
 		<A HREF="https://huggingface.co/datasets/CardiffVisualComputing/CCDb">
 		Cardiff Conversational Database (CCDb/CCDb+)</A>
 		are available.
@@ -1296,8 +942,8 @@ shape complexity
 		<A HREF="http://complexity.robertodyke.com/shrec">
 		Human Perceived Visual Complexity of 3D Shapes</A>
 		is available.
-		</A>
 </TD>
+</TR>
 
 <TR> <TD align="left">
 	<A HREF="http://users.metu.edu.tr/ferhata/"><img src="icons/SHREC21.png" alt="SHREC21" height="100"></A> </TD>
@@ -1311,6 +957,7 @@ shape complexity
 		here.
 		</A>
 </TD>
+</TR>
 
 <TR> <TD align="left">
 	<a class="hover-swap"
@@ -1324,6 +971,7 @@ shape complexity
 		Shape Correspondence with Non-Isometric Deformations</A>
 		is available.
 </TD>
+</TR>
 
 <TR> <TD align="left">
 	<a class="hover-swap"
@@ -1337,11 +985,9 @@ shape complexity
 		Non-Rigid Shape Correspondence of Physically Based Deformations</A>
 		is available.
 </TD>
+</TR>
 
 <TR> <TD align="left">
-	<!--
-	<A HREF="http://shrec19.cs.cf.ac.uk"
-	-->
 	<a class="hover-swap"
 	href="http://robertodyke.com/shrec2019/"><img class="base-img"
 	src="icons/shrec19a.png" width="100" alt=""><img class="hover-img"
@@ -1349,13 +995,11 @@ shape complexity
     </TD>
 	 <TD> 
 		<font size="+2">T</font>he data we provided for the SHREC'19 competition
-		<!--
-		<A HREF="https://shrec19.cs.cf.ac.uk">
-		-->
 		<A HREF="http://robertodyke.com/shrec2019/">
 		Non-Rigid Shape Correspondence of Isometric and Non-Isometric Deformations</A>
 		is available.
 </TD>
+</TR>
 
 <TR> <TD align="left">
 	<a class="hover-swap"
@@ -1369,6 +1013,7 @@ shape complexity
 		Canonical Forms for Non-Rigid 3D Shape Retrieval</A>
 		is available.
 </TD>
+</TR>
 
 <TR> <TD align="left">
 	<A HREF="http://www.cs.cf.ac.uk/shaperetrieval/shrec14/index.html"> <img src="icons/shrec.png" alt="SHREC" height="100"> </A>
@@ -1379,6 +1024,7 @@ shape complexity
 			Shape Retrieval of Non-Rigid 3D Human Models</A>
 			is available.
 </TD>
+</TR>
 
 <TR> <TD align="left">
 	<a class="hover-swap"
@@ -1545,45 +1191,21 @@ shape complexity
 <font size="+2">Y</font>ou can see a list of my papers with many PDF
 files available too:
 <UL>
-<LI>
-<A HREF="https://rosinpl.github.io/papers.html">
-journal papers</A>
-</LI>
-<LI>
-<A HREF="https://rosinpl.github.io/papers.html#conference">
-conference papers</A>
-</LI>
-<!--
-<LI>
-<A HREF="https://rosinpl.github.io/papers.html#reports">
-technical reports</A>
-</LI>
--->
+<LI><A HREF="https://rosinpl.github.io/papers.html">journal papers</A></LI>
+<LI><A HREF="https://rosinpl.github.io/papers.html#conference">conference papers</A></LI>
 </UL>
-
-<!--
-<HR>
-<A name="teaching"></A>
-<h2>Teaching</h2>
-<P>
-<font size="+2">T</font>his year I am teaching
-CMT102 Computational Systems,
-<A HREF="https://rosinpl.github.io/CM3102/">CM3102 - Graphics, Visualization and Computer Vision</A>
-and
-<A HREF="https://rosinpl.github.io/CM2303/">CM2303 - Algorithms and Data Structures.</A>
--->
 
 <HR>
 <A name="contact"></A>
 <h2>Contact Details</h2>
 
 <Dl>
-<DT><b>ADDress:</b></DT>
+<DT><b>Address:</b></DT>
 <DD>Room 2.63</DD>
 <DD>School of Computational and Mathematical Sciences</DD>
 <DD>Cardiff University</DD>
 <DD>Abacws</DD>
-<DD>SenghennyDD Road</dd>
+<DD>Senghennydd Road</DD>
 <DD>Cardiff</DD>
 <DD>CF24 4AG</DD>
 <DD>United Kingdom</DD>
