@@ -223,7 +223,7 @@ details here.</A>
 
 <TR> <TD align="left">
 	<A HREF="https://icvr.org">
-	<IMG src="icons/ACMMM.png" alt="MM logo" height="100"></A>
+	<IMG src="icons/ACMMM.gif" alt="MM logo" height="100"></A>
 	</TD>
      <TD>
 	 <P style="font-size:140%;margin-bottom:0.5em">Multimedia Computing for Health and Medicine</P>
@@ -238,8 +238,8 @@ details here.</A>
 <TR> <TD align="left">
 	<A class="hover-swap"
 	href="http://complexity.robertodyke.com/shrec"><IMG class="base-img"
-	src="icons/SHREC26a.png" width="100" alt=""><IMG class="hover-img"
-	src="icons/SHREC26b.png" width="100" alt="" aria-hidden="true"></A>
+	src="icons/SHREC26a.gif" width="100" alt=""><IMG class="hover-img"
+	src="icons/SHREC26b.gif" width="100" alt="" aria-hidden="true"></A>
     </TD>
 	 <TD> 
 	 <P style="font-size:140%;margin-bottom:0.5em">Shape Complexity</P>
@@ -350,8 +350,6 @@ since 2003.
 (function () {
   const roll = document.getElementById('interestsRoll');
   const items = window.RESEARCH_INTERESTS || [];
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  const CYCLE_PERIOD_MS = 600000;
 
   roll.innerHTML = '';
   for (const item of items) {
@@ -360,16 +358,12 @@ since 2003.
     a.href = item.url;
     const hasPair = Boolean(item.img2 && item.img2 !== item.img);
     const mediaHtml = hasPair
-      ? '<SPAN class="icon-swap"><IMG src="' + item.img + '" alt=""><IMG class="hover-img" src="' + item.img2 + '" alt="" aria-hidden="true"></SPAN>'
-      : '<IMG src="' + item.img + '" alt="">';
+      ? '<SPAN class="icon-swap"><IMG loading="lazy" decoding="async" src="' + item.img + '" alt=""><IMG loading="lazy" decoding="async" class="hover-img" src="' + item.img2 + '" alt="" aria-hidden="true"></SPAN>'
+      : '<IMG loading="lazy" decoding="async" src="' + item.img + '" alt="">';
     a.innerHTML = mediaHtml + '<SPAN class="t">' + item.title + '</SPAN>';
     roll.appendChild(a);
   }
 
-  window.setInterval(() => {
-    if (reducedMotion && reducedMotion.matches) return;
-    roll.querySelectorAll('.icon-swap').forEach(el => el.classList.toggle('swap-alt'));
-  }, CYCLE_PERIOD_MS);
 })();
 </SCRIPT>
 
@@ -484,23 +478,13 @@ Some of my other research related activities over the years are shown below.
   opacity: 0;
   pointer-events: none;
 }
-#activitiesContainer .icon-swap.swap-alt img:not(.hover-img),
-#interestsContainer .icon-swap.swap-alt img:not(.hover-img),
-#activitiesContainer .ph-swap.swap-alt img:not(.hover-img),
-#activitiesContainer .icon:hover .icon-swap img:not(.hover-img),
-#interestsContainer .icon:hover .icon-swap img:not(.hover-img),
-#activitiesContainer .icon:focus-visible .icon-swap img:not(.hover-img),
-#interestsContainer .icon:focus-visible .icon-swap img:not(.hover-img),
+#activitiesContainer .icon .icon-swap:hover img:not(.hover-img),
+#interestsContainer .icon .icon-swap:hover img:not(.hover-img),
 #activitiesContainer .detail .ph-swap:hover img:not(.hover-img) {
   opacity: 0;
 }
-#activitiesContainer .icon-swap.swap-alt img.hover-img,
-#interestsContainer .icon-swap.swap-alt img.hover-img,
-#activitiesContainer .ph-swap.swap-alt img.hover-img,
-#activitiesContainer .icon:hover .icon-swap img.hover-img,
-#interestsContainer .icon:hover .icon-swap img.hover-img,
-#activitiesContainer .icon:focus-visible .icon-swap img.hover-img,
-#interestsContainer .icon:focus-visible .icon-swap img.hover-img,
+#activitiesContainer .icon .icon-swap:hover img.hover-img,
+#interestsContainer .icon .icon-swap:hover img.hover-img,
 #activitiesContainer .detail .ph-swap:hover img.hover-img {
   opacity: 1;
 }
@@ -593,25 +577,11 @@ Some of my other research related activities over the years are shown below.
   const rail = document.getElementById('rail');
   const roll = document.getElementById('roll');
   const ICON_W = 128, GAP = 14;
-  const CYCLE_PERIOD_MS = 600000;
   let cur = null, panel = null, active = 'All';
   const cats = ['All', ...new Set(ACTIVITIES.map(a => a.cat))];
   const byYear = [...ACTIVITIES].sort((a,b) => b.key - a.key);
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  let cycleTimer = null;
   let scrollRaf = null;
   function cols() { return Math.max(1, Math.floor((roll.clientWidth + GAP) / (ICON_W + GAP))); }
-  function stepCycle() {
-    if (reducedMotion && reducedMotion.matches) return;
-    roll.querySelectorAll('.icon-swap').forEach(el => el.classList.toggle('swap-alt'));
-    if (panel) {
-      panel.querySelectorAll('.ph-swap').forEach(el => el.classList.toggle('swap-alt'));
-    }
-  }
-  function startCycle() {
-    if (cycleTimer !== null) return;
-    cycleTimer = window.setInterval(stepCycle, CYCLE_PERIOD_MS);
-  }
   function close_() {
     cur = null;
     if (panel) { panel.remove(); panel = null; }
@@ -626,11 +596,9 @@ Some of my other research related activities over the years are shown below.
     const mc = MEANS[a.img];
     if (mc) panel.style.background = 'rgb(' + mc.map(function (v) { return Math.round(v * 0.45 + 255 * 0.55); }).join(',') + ')';
     const hasPair = Boolean(a.img2 && a.img2 !== a.img);
-    const btnSwap = btn && btn.querySelector('.icon-swap');
-    const altClass = (btnSwap && btnSwap.classList.contains('swap-alt')) ? ' swap-alt' : '';
     const detailMediaHtml = hasPair
-      ? '<SPAN class="ph-swap' + altClass + '"><IMG class="ph" src="' + a.img + '" alt=""><IMG class="ph hover-img" src="' + a.img2 + '" alt="" aria-hidden="true"></SPAN>'
-      : '<IMG class="ph" src="' + a.img + '" alt="">';
+      ? '<SPAN class="ph-swap"><IMG loading="lazy" decoding="async" class="ph" src="' + a.img + '" alt=""><IMG loading="lazy" decoding="async" class="ph hover-img" src="' + a.img2 + '" alt="" aria-hidden="true"></SPAN>'
+      : '<IMG loading="lazy" decoding="async" class="ph" src="' + a.img + '" alt="">';
     panel.innerHTML = detailMediaHtml +
       '<DIV class="bd">' +
       '<DIV class="y">' + a.year + ' · ' + a.cat + '</DIV>' +
@@ -717,8 +685,8 @@ Some of my other research related activities over the years are shown below.
       b.dataset.year = a.year;
       const hasPair = Boolean(a.img2 && a.img2 !== a.img);
       const mediaHtml = hasPair
-        ? '<SPAN class="icon-swap"><IMG src="' + a.img + '" alt=""><IMG class="hover-img" src="' + a.img2 + '" alt="" aria-hidden="true"></SPAN>'
-        : '<IMG src="' + a.img + '" alt="">';
+        ? '<SPAN class="icon-swap"><IMG loading="lazy" decoding="async" src="' + a.img + '" alt=""><IMG loading="lazy" decoding="async" class="hover-img" src="' + a.img2 + '" alt="" aria-hidden="true"></SPAN>'
+        : '<IMG loading="lazy" decoding="async" src="' + a.img + '" alt="">';
       b.innerHTML = mediaHtml + '<SPAN class="t">' + a.title + '</SPAN>';
       b.addEventListener('click', () => {
         if (cur === a) { close_(); return; }
@@ -732,7 +700,6 @@ Some of my other research related activities over the years are shown below.
     layoutRail();
   }
   build();
-  startCycle();
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close_(); });
   window.addEventListener('scroll', scheduleMarkNow, { passive: true });
   window.addEventListener('resize', () => {
@@ -906,8 +873,8 @@ Some of my other research related activities over the years are shown below.
 <TR> <TD align="left">
 	<A class="hover-swap"
 	href="http://complexity.robertodyke.com/shrec"><IMG class="base-img"
-	src="icons/SHREC26a.png" width="100" alt=""><IMG class="hover-img"
-	src="icons/SHREC26b.png" width="100" alt="" aria-hidden="true"></A>
+	src="icons/SHREC26a.gif" width="100" alt=""><IMG class="hover-img"
+	src="icons/SHREC26b.gif" width="100" alt="" aria-hidden="true"></A>
     </TD>
 	 <TD> 
 		<FONT size="+2">T</FONT>he data we provided for the SHREC'26 competition
@@ -988,7 +955,7 @@ Some of my other research related activities over the years are shown below.
 </TR>
 
 <TR> <TD align="left">
-	<A HREF="http://www.cs.cf.ac.uk/shaperetrieval/shrec14/index.html"> <IMG src="icons/shrec.png" alt="SHREC" height="100"> </A>
+	<A HREF="http://www.cs.cf.ac.uk/shaperetrieval/shrec14/index.html"> <IMG src="icons/shrec.gif" alt="SHREC" height="100"> </A>
 	</TD> 
      <TD> 
 	 <FONT size="+2">T</FONT>he data we provided for the SHREC'14 competition
