@@ -1,5 +1,5 @@
 """ Generates the list of icon means that should be copied to bottom of activities.js
-    it computes the means for all iomages referred to in activities.js
+    it computes the means for all images referred to in activities.js
 """
 
 import json
@@ -20,18 +20,44 @@ def luminance_bt601(rgb: np.ndarray) -> float:
     return 0.299 * r + 0.587 * g + 0.114 * b
 
 
-def saturated_mean_rgb(rgb_im: Image.Image, min_saturation: float = 0.15) -> np.ndarray:
-    """Compute mean RGB over pixels with HSV saturation >= min_saturation."""
+def extract_opaque_mask_and_rgb(im: Image.Image, alpha_threshold: int = 1) -> tuple[np.ndarray, np.ndarray]:
+    """Return (rgb_array, opaque_mask) without compositing transparent pixels onto white/black."""
+    if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
+        rgba = im.convert("RGBA")
+        arr = np.asarray(rgba, dtype=np.float64)
+        opaque_mask = arr[:, :, 3] >= alpha_threshold
+        rgb_im = Image.fromarray(arr[:, :, :3].astype(np.uint8), mode="RGB")
+        return np.asarray(rgb_im, dtype=np.float64), opaque_mask
+
+    rgb_im = im.convert("RGB")
+    arr = np.asarray(rgb_im, dtype=np.float64)
+    opaque_mask = np.ones(arr.shape[:2], dtype=bool)
+    return arr, opaque_mask
+
+
+def saturated_mean_rgb(
+    rgb_arr: np.ndarray,
+    opaque_mask: np.ndarray,
+    min_saturation: float = 0.15,
+) -> np.ndarray:
+    """Compute mean RGB over opaque pixels with HSV saturation >= min_saturation."""
+    rgb_im = Image.fromarray(np.clip(np.round(rgb_arr), 0, 255).astype(np.uint8), mode="RGB")
     hsv = np.asarray(rgb_im.convert("HSV"), dtype=np.float64)
     saturation = hsv[:, :, 1] / 255.0
 
-    rgb = np.asarray(rgb_im, dtype=np.float64).reshape(-1, 3)
-    mask = saturation.reshape(-1) >= min_saturation
+    flat_rgb = rgb_arr.reshape(-1, 3)
+    flat_opaque = opaque_mask.reshape(-1)
+    flat_sat = saturation.reshape(-1)
 
-    if np.any(mask):
-        return rgb[mask].mean(axis=0)
+    if np.any(flat_opaque):
+        opaque_rgb = flat_rgb[flat_opaque]
+        sat_mask = flat_sat[flat_opaque] >= min_saturation
+        if np.any(sat_mask):
+            return opaque_rgb[sat_mask].mean(axis=0)
+        return opaque_rgb.mean(axis=0)
 
-    return rgb.mean(axis=0)
+    # Fallback only if an image is 100% transparent
+    return flat_rgb.mean(axis=0)
 
 
 def desaturate_toward_gray(rgb: np.ndarray, factor: float = 0.5) -> np.ndarray:
@@ -95,6 +121,7 @@ def compute_activity_means(
     min_saturation: float = 0.15,
     desaturate: float = 0.55,
     max_saturation: float = 0.35,
+    alpha_threshold: int = 1,
 ) -> dict[str, list[int]]:
     js_text = activities_js_path.read_text(encoding="utf-8")
     paths = extract_image_paths(js_text)
@@ -107,14 +134,12 @@ def compute_activity_means(
             continue
 
         with Image.open(img_path) as im:
-            if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
-                rgba = im.convert("RGBA")
-                bg = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
-                rgb_im = Image.alpha_composite(bg, rgba).convert("RGB")
-            else:
-                rgb_im = im.convert("RGB")
-
-            mean_rgb = saturated_mean_rgb(rgb_im, min_saturation=min_saturation)
+            rgb_arr, opaque_mask = extract_opaque_mask_and_rgb(im, alpha_threshold=alpha_threshold)
+            mean_rgb = saturated_mean_rgb(
+                rgb_arr,
+                opaque_mask=opaque_mask,
+                min_saturation=min_saturation,
+            )
             means[rel_path] = rgb_to_luminance_target(
                 mean_rgb,
                 target_luma=target_luma,
@@ -134,6 +159,7 @@ def main() -> None:
         min_saturation=0.5,
         desaturate=0.55,
         max_saturation=0.5,
+        alpha_threshold=1,
     )
 
     entries = [f"{json.dumps(k)}:{json.dumps(v, separators=(',', ':'))}" for k, v in means.items()]
